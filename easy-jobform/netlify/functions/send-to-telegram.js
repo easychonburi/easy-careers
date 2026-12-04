@@ -28,7 +28,7 @@ exports.handler = async (event) => {
     if (t.includes("อมตะนคร")) return "AMATA_PT";
     if (t.includes("บางแสน")) return "BANGSAEN_FT"; // ดักจับคำว่าบางแสน
     if (t.includes("พระยาสัจจา")) return "PHRAYA_PT";
-    if (t.includes("พัทยากลาง")) return "PATTAYA_FT";
+    if (t.includes("พัทยากลาง")) return t.includes("PART TIME") ? "PATTAYA_PT" : "PATTAYA_FT";
     return "UNKNOWN";
   };
 
@@ -48,6 +48,7 @@ exports.handler = async (event) => {
     case "PHRAYA_PT":
       targetChatId = CHAT_ID_PHRAYA_PT;
       break;
+    case "PATTAYA_PT":
     case "PATTAYA_FT":
       targetChatId = CHAT_ID_PATTAYA_FULLTIME;
       break;
@@ -119,7 +120,7 @@ exports.handler = async (event) => {
   text += `<b>ที่อยู่:</b> ${escape(data.address)}\n`;
   text += `<b>เริ่มงาน:</b> ${startDateText}\n`;
 
-  if (positionKey === "AMATA_PT" || positionKey === "PHRAYA_PT") {
+  if (positionKey === "AMATA_PT" || positionKey === "PHRAYA_PT" || positionKey === "PATTAYA_PT") {
     text += `<b>เวลาที่สะดวก:</b> ${availabilityText}\n`;
   }
 
